@@ -3,18 +3,18 @@ import { useState, useEffect } from 'react';
 const STATUS_CONFIG = {
   running: {
     label: 'Running',
-    badge: 'bg-blue-500/15 text-blue-400 border-blue-500/25',
-    dot: 'bg-blue-400 animate-pulse',
+    badge: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-500/20',
+    dot: 'bg-blue-500 dark:bg-blue-400 animate-pulse',
   },
   complete: {
     label: 'Complete',
-    badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
-    dot: 'bg-emerald-400',
+    badge: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20',
+    dot: 'bg-emerald-500 dark:bg-emerald-400',
   },
   failed: {
     label: 'Failed',
-    badge: 'bg-red-500/15 text-red-400 border-red-500/25',
-    dot: 'bg-red-400',
+    badge: 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border-red-200 dark:border-red-500/20',
+    dot: 'bg-red-500 dark:bg-red-400',
   },
 };
 
@@ -55,27 +55,27 @@ export default function RunHeader({ run }) {
   const status = STATUS_CONFIG[run.status] || STATUS_CONFIG.running;
 
   return (
-    <div className="bg-slate-900/80 border border-slate-700/50 rounded-xl p-5 backdrop-blur-sm animate-slide-up">
+    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm dark:shadow-none animate-slide-up">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         {/* Query */}
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1.5">
+          <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-1.5">
             Research Query
           </p>
-          <h2 className="text-base font-semibold text-slate-100 leading-snug">
+          <h2 className="text-lg font-medium text-zinc-900 dark:text-zinc-100 leading-snug">
             {run.query}
           </h2>
         </div>
 
         {/* Status + Timer */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-4 shrink-0">
           <span
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ${status.badge}`}
+            className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium border ${status.badge}`}
           >
             <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
             {status.label}
           </span>
-          <span className="text-sm text-slate-400 font-mono tabular-nums min-w-[4rem] text-right">
+          <span className="text-sm text-zinc-500 dark:text-zinc-400 font-mono tabular-nums min-w-[4rem] text-right">
             {formatElapsed(elapsed)}
           </span>
         </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAgentRun } from './hooks/useAgentRun';
 import AgentRunPanel from './components/AgentRunPanel';
 import { successFixture, errorFixture } from './mock/fixtures/index';
@@ -6,131 +6,135 @@ import { successFixture, errorFixture } from './mock/fixtures/index';
 const FIXTURES = [
   {
     id: 'success',
-    label: 'Success Flow',
-    description: 'Full pipeline with parallel search, cancellation & synthesis',
+    label: 'Success flow',
+    description: 'Parallel search, cancellation, synthesis',
     fixture: successFixture,
-    accent: 'border-emerald-500/30 hover:border-emerald-500/50 text-emerald-400',
-    activeBg: 'bg-emerald-500/10 border-emerald-500/40',
-    dotColor: 'bg-emerald-400',
-    icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-      </svg>
-    ),
   },
   {
     id: 'error',
-    label: 'Error Flow',
-    description: 'Pipeline with task failure, retry & recovery',
+    label: 'Error flow',
+    description: 'Task failure, retry, recovery',
     fixture: errorFixture,
-    accent: 'border-amber-500/30 hover:border-amber-500/50 text-amber-400',
-    activeBg: 'bg-amber-500/10 border-amber-500/40',
-    dotColor: 'bg-amber-400',
-    icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" />
-      </svg>
-    ),
   },
 ];
 
+function SunIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
 export default function App() {
-  const [activeFixtureId, setActiveFixtureId] = useState(null);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [activeId, setActiveId] = useState(null);
   const { run, tasks, taskOrder, finalOutput, startRun, resetState } = useAgentRun();
 
-  function handleSelectFixture(fixtureConfig) {
-    setActiveFixtureId(fixtureConfig.id);
-    startRun(fixtureConfig.fixture);
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  function handleFixture(f) {
+    setActiveId(f.id);
+    startRun(f.fixture);
   }
 
-  function handleReset() {
-    setActiveFixtureId(null);
+  function handleClear() {
+    setActiveId(null);
     resetState();
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
-      {/* ── Header ── */}
-      <header className="border-b border-slate-800/60 bg-slate-950/90 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
-              </svg>
+    <div className={theme}>
+      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200">
+
+        {/* ── Header ── */}
+        <header className="border-b border-zinc-200 dark:border-zinc-800/70 bg-zinc-50/90 dark:bg-zinc-950/90 backdrop-blur-md sticky top-0 z-20">
+          <div className="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-5 h-5 rounded-md bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-zinc-50 dark:text-zinc-900" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span className="text-sm font-medium tracking-tight">Agent Run Panel</span>
             </div>
-            <div>
-              <h1 className="text-sm font-semibold text-slate-100 leading-none">Agent Run Panel</h1>
-              <p className="text-xs text-slate-500 mt-0.5">Multi-agent pipeline visualizer</p>
-            </div>
-          </div>
 
-          {run && (
-            <button
-              onClick={handleReset}
-              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 border border-slate-700 hover:border-slate-600 rounded-lg"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-              Clear
-            </button>
-          )}
-        </div>
-      </header>
-
-      {/* ── Main ── */}
-      <main className="max-w-4xl mx-auto px-6 py-6 space-y-6">
-
-        {/* Fixture selector */}
-        <section>
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">
-            Choose a scenario
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {FIXTURES.map((f) => {
-              const isActive = activeFixtureId === f.id;
-              return (
+            <div className="flex items-center gap-2">
+              {run && (
                 <button
-                  key={f.id}
-                  id={`fixture-${f.id}`}
-                  onClick={() => handleSelectFixture(f)}
-                  className={`text-left rounded-xl border p-4 transition-all duration-200 cursor-pointer group ${
-                    isActive
-                      ? f.activeBg
-                      : `bg-slate-900/40 border-slate-700/50 hover:bg-slate-800/40 hover:border-slate-600/50`
-                  }`}
+                  onClick={handleClear}
+                  className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors px-2.5 py-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className={`shrink-0 mt-0.5 ${f.accent}`}>{f.icon}</div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className={`text-sm font-semibold ${isActive ? f.accent.split(' ')[2] : 'text-slate-200'}`}>
-                          {f.label}
-                        </span>
-                        {isActive && (
-                          <span className={`w-1.5 h-1.5 rounded-full ${f.dotColor} animate-pulse`} />
-                        )}
-                      </div>
-                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{f.description}</p>
-                    </div>
-                  </div>
+                  Clear
                 </button>
-              );
-            })}
+              )}
+              <button
+                id="theme-toggle"
+                onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
+                className="w-8 h-8 flex items-center justify-center rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              </button>
+            </div>
           </div>
-        </section>
+        </header>
 
-        {/* Panel */}
-        <section>
+        {/* ── Main ── */}
+        <main className="max-w-3xl mx-auto px-5 py-8 space-y-6">
+
+          {/* Fixture selector */}
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Scenario</span>
+            <div className="flex gap-2">
+              {FIXTURES.map(f => {
+                const isActive = activeId === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    id={`fixture-${f.id}`}
+                    onClick={() => handleFixture(f)}
+                    className={`group flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm transition-all duration-150 cursor-pointer ${
+                      isActive
+                        ? 'border-zinc-800 dark:border-zinc-200 bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900'
+                        : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-600 animate-pulse" />
+                    )}
+                    <span className="font-medium">{f.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {activeId && (
+              <span className="text-xs text-zinc-400 dark:text-zinc-600">
+                {FIXTURES.find(f => f.id === activeId)?.description}
+              </span>
+            )}
+          </div>
+
+          {/* Panel */}
           <AgentRunPanel
             run={run}
             tasks={tasks}
             taskOrder={taskOrder}
             finalOutput={finalOutput}
           />
-        </section>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

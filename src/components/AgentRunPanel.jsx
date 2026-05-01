@@ -1,35 +1,33 @@
+import { useEffect, useRef } from 'react';
 import RunHeader from './RunHeader';
 import TaskList from './TaskList';
 import FinalOutput from './FinalOutput';
 import EmptyState from './EmptyState';
 
 export default function AgentRunPanel({ run, tasks, taskOrder, finalOutput }) {
-  if (!run) {
-    return (
-      <div className="bg-slate-900/40 border border-slate-800 rounded-2xl">
-        <EmptyState />
-      </div>
-    );
-  }
+  const bottomRef = useRef(null);
+
+  // Auto-scroll to bottom whenever tasks or finalOutput update during an active run
+  useEffect(() => {
+    if (run && (run.status === 'running' || run.status === 'complete' || run.status === 'failed')) {
+      // Small timeout ensures DOM is updated before scrolling
+      const timeoutId = setTimeout(() => {
+        bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 50);
+      return () => clearTimeout(timeoutId);
+    }
+  }, [tasks, finalOutput, run?.status]);
+
+  if (!run) return <EmptyState />;
 
   return (
-    <div className="bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden">
-      {/* Panel chrome */}
-      <div className="flex items-center gap-2 px-5 py-3 border-b border-slate-800 bg-slate-900/60">
-        <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-slate-700" />
-          <div className="w-3 h-3 rounded-full bg-slate-700" />
-          <div className="w-3 h-3 rounded-full bg-slate-700" />
-        </div>
-        <span className="text-xs text-slate-500 font-mono ml-2">agent-run-panel</span>
-      </div>
-
-      {/* Scrollable content */}
-      <div className="overflow-y-auto max-h-[calc(100vh-260px)] p-5 space-y-6">
-        <RunHeader run={run} />
-        <TaskList tasks={tasks} taskOrder={taskOrder} />
-        {finalOutput && <FinalOutput output={finalOutput} />}
-      </div>
+    <div className="space-y-5 animate-fade-in pb-8">
+      <RunHeader run={run} />
+      <TaskList tasks={tasks} taskOrder={taskOrder} />
+      {finalOutput && <FinalOutput output={finalOutput} />}
+      
+      {/* Invisible element to act as scroll target */}
+      <div ref={bottomRef} className="h-4" />
     </div>
   );
 }

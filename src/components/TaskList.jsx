@@ -1,10 +1,6 @@
 import { useMemo } from 'react';
 import TaskItem from './TaskItem';
 
-/**
- * Groups tasks by parallel_group while preserving insertion order.
- * Returns an array of { type: 'single'|'parallel', group?: string, taskIds: string[] }
- */
 function groupTasks(taskOrder, tasks) {
   const groups = [];
   const consumed = new Set();
@@ -17,7 +13,6 @@ function groupTasks(taskOrder, tasks) {
     if (!task) continue;
 
     if (task.parallel_group) {
-      // Gather all tasks in this group
       const groupTaskIds = taskOrder.filter(
         (id) => tasks[id]?.parallel_group === task.parallel_group,
       );
@@ -39,18 +34,20 @@ function ParallelGroupWrapper({ groupName, children }) {
   return (
     <div className="relative">
       {/* Group label */}
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+      <div className="flex items-center gap-2 mb-3">
+        <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
           Parallel Group
         </span>
-        <span className="text-xs font-mono text-slate-600 bg-slate-800/60 px-2 py-0.5 rounded">
+        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md border border-zinc-200 dark:border-zinc-700/50">
           {groupName}
         </span>
-        <div className="flex-1 h-px bg-slate-800" />
+        <div className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
       </div>
 
       {/* Left accent bar + children */}
-      <div className="border-l-2 border-blue-500/20 pl-4 space-y-3">
+      <div className="relative pl-5 space-y-4">
+        <div className="absolute left-0 top-1 bottom-1 w-px bg-zinc-200 dark:bg-zinc-800" />
+        <div className="absolute left-0 top-1 bottom-1 w-px bg-blue-500/50 scale-y-[0.8] origin-top rounded-full" />
         {children}
       </div>
     </div>
@@ -63,13 +60,13 @@ export default function TaskList({ tasks, taskOrder }) {
   if (groups.length === 0) return null;
 
   return (
-    <div className="space-y-3">
-      <h3 className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+    <div className="space-y-4">
+      <h3 className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 uppercase tracking-widest pl-1">
         Tasks
       </h3>
 
       <div className="space-y-4">
-        {groups.map((group, idx) => {
+        {groups.map((group) => {
           if (group.type === 'parallel') {
             return (
               <ParallelGroupWrapper key={`pg-${group.group}`} groupName={group.group}>

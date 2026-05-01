@@ -2,40 +2,40 @@ export default function FinalOutput({ output }) {
   if (!output) return null;
 
   return (
-    <div className="animate-slide-up">
-      <h3 className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">
+    <div className="animate-slide-up pt-4">
+      <h3 className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 uppercase tracking-widest pl-1 mb-3">
         Final Output
       </h3>
 
-      <div className="bg-gradient-to-br from-emerald-500/5 to-blue-500/5 border border-emerald-500/20 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 border border-emerald-200 dark:border-emerald-500/30 rounded-xl overflow-hidden shadow-sm dark:shadow-none">
         {/* Summary */}
-        <div className="p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 rounded-md bg-emerald-500/15 flex items-center justify-center">
-              <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+        <div className="p-5 sm:p-6">
+          <div className="flex items-center gap-2.5 mb-4">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center border border-emerald-100 dark:border-emerald-500/20">
+              <svg className="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
               </svg>
             </div>
-            <h4 className="text-sm font-semibold text-emerald-400">Research Summary</h4>
+            <h4 className="text-base font-semibold text-zinc-900 dark:text-emerald-400 tracking-tight">Research Summary</h4>
           </div>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             {output.summary}
           </p>
         </div>
 
         {/* Citations */}
         {output.citations && output.citations.length > 0 && (
-          <div className="border-t border-slate-700/40 p-5 bg-slate-900/30">
-            <h4 className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">
+          <div className="border-t border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 bg-zinc-50 dark:bg-zinc-900/50">
+            <h4 className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-4">
               Sources ({output.citations.length})
             </h4>
-            <ol className="space-y-2">
+            <ol className="space-y-3">
               {output.citations.map((cite) => (
-                <li key={cite.id} className="flex items-start gap-2.5 text-sm">
-                  <span className="shrink-0 w-5 h-5 rounded bg-slate-800 text-slate-400 flex items-center justify-center text-xs font-mono">
+                <li key={cite.id} className="flex items-start gap-3 text-sm">
+                  <span className="shrink-0 w-6 h-6 rounded-md bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 flex items-center justify-center text-[11px] font-mono font-medium shadow-sm dark:shadow-none">
                     {cite.id}
                   </span>
-                  <span className="text-slate-400 leading-relaxed">{cite.text}</span>
+                  <span className="text-zinc-600 dark:text-zinc-300 leading-relaxed pt-0.5">{cite.text}</span>
                 </li>
               ))}
             </ol>
